@@ -18,3 +18,4 @@ echo
 echo "Make sure you have React Native development environment set up!"
 echo
 
+
