@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix Clone - Admin Panel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1a1a1a, #2d2d2d, #1a1a1a);
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 2px solid #E50914;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            color: #E50914;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .nav-btn {
+            background: #E50914;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: #d40813;
+        }
+
+        .admin-section {
+            background: rgba(51,51,51,0.8);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .section-title {
+            color: #E50914;
+            font-size: 24px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #E50914;
+            padding-bottom: 10px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: rgba(229,9,20,0.1);
+            border: 2px solid #E50914;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #E50914;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: #ccc;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .form-input {
+            width: 100%;
+            background: rgba(51,51,51,0.8);
+            color: #fff;
+            border: 2px solid transparent;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            border-color: #E50914;
+            outline: none;
+            box-shadow: 0 0 10px rgba(229,9,20,0.3);
+        }
+
+        .form-input::placeholder {
+            color: #999;
+        }
+
+        .btn {
+            background: #E50914;
+            color: #fff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        .btn:hover {
+            background: #d40813;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .btn-danger {
+            background: #dc3545;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #333;
+        }
+
+        .data-table th {
+            background: rgba(229,9,20,0.2);
+            color: #E50914;
+            font-weight: bold;
+        }
+
+        .data-table tr:hover {
+            background: rgba(229,9,20,0.1);
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .alert-success {
+            background: rgba(40,167,69,0.2);
+            border: 2px solid #28a745;
+            color: #28a745;
+        }
+
+        .alert-error {
+            background: rgba(220,53,69,0.2);
+            border: 2px solid #dc3545;
+            color: #dc3545;
+        }
+
+        .alert-info {
+            background: rgba(23,162,184,0.2);
+            border: 2px solid #17a2b8;
+            color: #17a2b8;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .admin-section {
+                padding: 20px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 15px;
+            }
+            
+            .data-table {
+                font-size: 14px;
+            }
+            
+            .data-table th,
+            .data-table td {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">NETFLIX ADMIN</div>
+            <a href="index.html" class="nav-btn">← Back to App</a>
+        </div>
+
+        <div id="alertContainer"></div>
+
+        <!-- Database Statistics -->
+        <div class="admin-section">
+            <h2 class="section-title">📊 Database Statistics</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalUsers">0</div>
+                    <div class="stat-label">Total Users</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalMovies">0</div>
+                    <div class="stat-label">Total Movies</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalWatchlist">0</div>
+                    <div class="stat-label">Watchlist Items</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="activeSessions">0</div>
+                    <div class="stat-label">Active Sessions</div>
+                </div>
+            </div>
+            <button class="btn" onclick="refreshStats()">🔄 Refresh Statistics</button>
+        </div>
+
+        <!-- Add New Movie -->
+        <div class="admin-section">
+            <h2 class="section-title">🎬 Add New Movie</h2>
+            <form onsubmit="addMovie(event)">
+                <div class="form-group">
+                    <label class="form-label">Movie Title</label>
+                    <input type="text" class="form-input" id="movieTitle" placeholder="Enter movie title" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <input type="text" class="form-input" id="movieDescription" placeholder="Enter movie description" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Year</label>
+                    <input type="number" class="form-input" id="movieYear" placeholder="Enter release year" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Rating (1-10)</label>
+                    <input type="number" class="form-input" id="movieRating" placeholder="Enter rating" min="1" max="10" step="0.1" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">YouTube Video ID</label>
+                    <input type="text" class="form-input" id="movieVideoId" placeholder="Enter YouTube video ID" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Category</label>
+                    <select class="form-input" id="movieCategory" required>
+                        <option value="">Select category</option>
+                        <option value="trending">Trending</option>
+                        <option value="popular">Popular</option>
+                        <option value="action">Action</option>
+                        <option value="comedy">Comedy</option>
+                        <option value="drama">Drama</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn">➕ Add Movie</button>
+            </form>
+        </div>
+
+        <!-- Database Management -->
+        <div class="admin-section">
+            <h2 class="section-title">🗄️ Database Management</h2>
+            <button class="btn btn-secondary" onclick="exportData()">📤 Export Data</button>
+            <button class="btn btn-secondary" onclick="importData()">📥 Import Data</button>
+            <button class="btn btn-danger" onclick="clearAllData()">🗑️ Clear All Data</button>
+            <button class="btn" onclick="initializeSampleData()">🎯 Initialize Sample Data</button>
+        </div>
+
+        <!-- Users Table -->
+        <div class="admin-section">
+            <h2 class="section-title">👥 Users</h2>
+            <button class="btn btn-secondary" onclick="loadUsers()">🔄 Refresh Users</button>
+            <table class="data-table" id="usersTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Email</th>
+                        <th>Username</th>
+                        <th>Created</th>
+                        <th>Last Login</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="usersTableBody">
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Movies Table -->
+        <div class="admin-section">
+            <h2 class="section-title">🎬 Movies</h2>
+            <button class="btn btn-secondary" onclick="loadMovies()">🔄 Refresh Movies</button>
+            <table class="data-table" id="moviesTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Year</th>
+                        <th>Rating</th>
+                        <th>Category</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="moviesTableBody">
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="database.js"></script>
+    <script>
+        let database = null;
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            database = new NetflixDatabase();
+            await database.init();
+            await refreshStats();
+            await loadUsers();
+            await loadMovies();
+        });
+
+        function showAlert(message, type = 'info') {
+            const alertContainer = document.getElementById('alertContainer');
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type}`;
+            alert.textContent = message;
+            alertContainer.appendChild(alert);
+
+            setTimeout(() => {
+                alert.remove();
+            }, 5000);
+        }
+
+        async function refreshStats() {
+            try {
+                const users = JSON.parse(localStorage.getItem('netflix_users') || '[]');
+                const movies = await database.getAllMovies();
+                const watchlist = JSON.parse(localStorage.getItem('netflix_watchlist') || '[]');
+                const sessions = JSON.parse(localStorage.getItem('netflix_session') || '{}');
+
+                document.getElementById('totalUsers').textContent = users.length;
+                document.getElementById('totalMovies').textContent = movies.length;
+                document.getElementById('totalWatchlist').textContent = watchlist.length;
+                document.getElementById('activeSessions').textContent = sessions.sessionId ? 1 : 0;
+
+                showAlert('Statistics refreshed successfully!', 'success');
+            } catch (error) {
+                console.error('Error refreshing stats:', error);
+                showAlert('Error refreshing statistics', 'error');
+            }
+        }
+
+        async function addMovie(event) {
+            event.preventDefault();
+            
+            try {
+                const movieData = {
+                    title: document.getElementById('movieTitle').value,
+                    description: document.getElementById('movieDescription').value,
+                    year: parseInt(document.getElementById('movieYear').value),
+                    rating: parseFloat(document.getElementById('movieRating').value),
+                    videoId: document.getElementById('movieVideoId').value,
+                    category: document.getElementById('movieCategory').value,
+                    image: `https://via.placeholder.com/300x450/E50914/FFFFFF?text=${encodeURIComponent(document.getElementById('movieTitle').value)}`
+                };
+
+                await database.addMovie(movieData);
+                
+                // Clear form
+                document.getElementById('movieTitle').value = '';
+                document.getElementById('movieDescription').value = '';
+                document.getElementById('movieYear').value = '';
+                document.getElementById('movieRating').value = '';
+                document.getElementById('movieVideoId').value = '';
+                document.getElementById('movieCategory').value = '';
+
+                showAlert('Movie added successfully!', 'success');
+                await refreshStats();
+                await loadMovies();
+            } catch (error) {
+                console.error('Error adding movie:', error);
+                showAlert('Error adding movie', 'error');
+            }
+        }
+
+        async function loadUsers() {
+            try {
+                const users = JSON.parse(localStorage.getItem('netflix_users') || '[]');
+                const tbody = document.getElementById('usersTableBody');
+                tbody.innerHTML = '';
+
+                users.forEach(user => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${user.id}</td>
+                        <td>${user.email}</td>
+                        <td>${user.username}</td>
+                        <td>${new Date(user.createdAt).toLocaleDateString()}</td>
+                        <td>${user.lastLogin ? new Date(user.lastLogin).toLocaleDateString() : 'Never'}</td>
+                        <td>
+                            <button class="btn btn-danger" onclick="deleteUser(${user.id})">Delete</button>
+                        </td>
+                    `;
+                    tbody.appendChild(row);
+                });
+
+                showAlert('Users loaded successfully!', 'success');
+            } catch (error) {
+                console.error('Error loading users:', error);
+                showAlert('Error loading users', 'error');
+            }
+        }
+
+        async function loadMovies() {
+            try {
+                const movies = await database.getAllMovies();
+                const tbody = document.getElementById('moviesTableBody');
+                tbody.innerHTML = '';
+
+                movies.forEach(movie => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${movie.id}</td>
+                        <td>${movie.title}</td>
+                        <td>${movie.year}</td>
+                        <td>${movie.rating}</td>
+                        <td>${movie.category}</td>
+                        <td>
+                            <button class="btn btn-danger" onclick="deleteMovie(${movie.id})">Delete</button>
+                        </td>
+                    `;
+                    tbody.appendChild(row);
+                });
+
+                showAlert('Movies loaded successfully!', 'success');
+            } catch (error) {
+                console.error('Error loading movies:', error);
+                showAlert('Error loading movies', 'error');
+            }
+        }
+
+        async function deleteUser(userId) {
+            if (confirm('Are you sure you want to delete this user?')) {
+                try {
+                    const users = JSON.parse(localStorage.getItem('netflix_users') || '[]');
+                    const filteredUsers = users.filter(user => user.id !== userId);
+                    localStorage.setItem('netflix_users', JSON.stringify(filteredUsers));
+                    showAlert('User deleted successfully!', 'success');
+                    await refreshStats();
+                    await loadUsers();
+                } catch (error) {
+                    console.error('Error deleting user:', error);
+                    showAlert('Error deleting user', 'error');
+                }
+            }
+        }
+
+        async function deleteMovie(movieId) {
+            if (confirm('Are you sure you want to delete this movie?')) {
+                try {
+                    const movies = await database.getAllMovies();
+                    const filteredMovies = movies.filter(movie => movie.id !== movieId);
+                    localStorage.setItem('netflix_movies', JSON.stringify(filteredMovies));
+                    showAlert('Movie deleted successfully!', 'success');
+                    await refreshStats();
+                    await loadMovies();
+                } catch (error) {
+                    console.error('Error deleting movie:', error);
+                    showAlert('Error deleting movie', 'error');
+                }
+            }
+        }
+
+        async function exportData() {
+            try {
+                const data = {
+                    users: JSON.parse(localStorage.getItem('netflix_users') || '[]'),
+                    movies: await database.getAllMovies(),
+                    watchlist: JSON.parse(localStorage.getItem('netflix_watchlist') || '[]'),
+                    sessions: JSON.parse(localStorage.getItem('netflix_session') || '{}')
+                };
+
+                const dataStr = JSON.stringify(data, null, 2);
+                const dataBlob = new Blob([dataStr], {type: 'application/json'});
+                const url = URL.createObjectURL(dataBlob);
+                
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = 'netflix-clone-data.json';
+                link.click();
+                
+                URL.revokeObjectURL(url);
+                showAlert('Data exported successfully!', 'success');
+            } catch (error) {
+                console.error('Error exporting data:', error);
+                showAlert('Error exporting data', 'error');
+            }
+        }
+
+        function importData() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.json';
+            input.onchange = async (event) => {
+                try {
+                    const file = event.target.files[0];
+                    const text = await file.text();
+                    const data = JSON.parse(text);
+
+                    if (data.users) localStorage.setItem('netflix_users', JSON.stringify(data.users));
+                    if (data.watchlist) localStorage.setItem('netflix_watchlist', JSON.stringify(data.watchlist));
+                    if (data.sessions) localStorage.setItem('netflix_session', JSON.stringify(data.sessions));
+                    if (data.movies) localStorage.setItem('netflix_movies', JSON.stringify(data.movies));
+
+                    showAlert('Data imported successfully!', 'success');
+                    await refreshStats();
+                    await loadUsers();
+                    await loadMovies();
+                } catch (error) {
+                    console.error('Error importing data:', error);
+                    showAlert('Error importing data', 'error');
+                }
+            };
+            input.click();
+        }
+
+        async function clearAllData() {
+            if (confirm('Are you sure you want to clear ALL data? This cannot be undone!')) {
+                try {
+                    await database.clearAllData();
+                    showAlert('All data cleared successfully!', 'success');
+                    await refreshStats();
+                    await loadUsers();
+                    await loadMovies();
+                } catch (error) {
+                    console.error('Error clearing data:', error);
+                    showAlert('Error clearing data', 'error');
+                }
+            }
+        }
+
+        async function initializeSampleData() {
+            try {
+                await database.initializeSampleData();
+                showAlert('Sample data initialized successfully!', 'success');
+                await refreshStats();
+                await loadMovies();
+            } catch (error) {
+                console.error('Error initializing sample data:', error);
+                showAlert('Error initializing sample data', 'error');
+            }
+        }
+    </script>
+</body>
+</html>
